@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: airtable-student-project-manager
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: AIRTABLE_TABLE_NAME
+        value: Projects
+      - key: AIRTABLE_TOKEN
+        sync: false
+      - key: AIRTABLE_BASE_ID
+        sync: false
